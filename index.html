@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 元旦宜蘭礁溪兩天一夜旅遊手冊</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #263349;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.12);
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f2942 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "♨";
+      position: absolute;
+      right: 16px;
+      top: 10px;
+      font-size: 64px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .meta-item {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .meta-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+    .alert {
+      background: var(--danger-soft);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .alert strong { color: #fda4af; }
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .weather-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .weather-card .day { font-weight: 700; font-size: 13px; color: var(--teal); }
+    .weather-card .temp { font-size: 18px; font-weight: 700; margin: 4px 0 2px; }
+    .weather-card .desc { font-size: 12.5px; color: var(--muted); }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(30, 41, 59, 0.7);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stop {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .stop.highlight {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, #1e293b 0%, #272219 100%);
+    }
+    .time {
+      min-width: 82px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 8px;
+      border-radius: 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .stop-body { flex: 1; }
+    .stop-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin: 0 0 4px;
+    }
+    .stop-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-top: 2px;
+    }
+    .nav-btn:hover { background: rgba(56, 189, 248, 0.25); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 12px;
+      color: var(--accent);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 14px;
+    }
+    .budget-row input {
+      width: 110px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: right;
+      font-size: 14px;
+    }
+    .budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      font-weight: 700;
+    }
+    .budget-total .num {
+      font-size: 22px;
+      color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+    @media (max-width: 520px) {
+      .meta-grid, .weather-grid { grid-template-columns: 1fr; }
+      .stop { flex-direction: column; gap: 8px; }
+      .time { min-width: auto; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">✅ 已審核定案版 v10</div>
+      <h1>宜蘭礁溪兩天一夜元旦溫泉之旅</h1>
+      <p class="subtitle">2027-01-01（五・元旦）～ 2027-01-02（六）｜蘆洲 → 新莊 → 台2線濱海 → 礁溪</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span>Day 1 同行</span>2 位成人（情侶慢活泡湯）</div>
+        <div class="meta-item"><span>Day 2 同行</span>4 位成人（09:00 礁溪站接 2 位朋友）</div>
+        <div class="meta-item"><span>交通工具</span>自駕（營業車・不受高乘載限制）</div>
+        <div class="meta-item"><span>景點門票</span>雙日主力景點皆免費參觀 🎉</div>
+      </div>
+    </header>
+
+    <div class="alert">
+      <strong>⚠️ 防撲空提醒：</strong>貢寮區「三貂角燈塔」因工程施工自 <strong>2026/12/23 ～ 2027/8/1 全面封閉</strong>（人車皆無法進入）。Day 1 濱海中停已改為未封閉的 <strong>馬崗漁港／卯澳漁村／九號咖啡外澳館</strong>。
+    </div>
+
+    <div class="weather-grid">
+      <div class="weather-card">
+        <div class="day">1/1（五・元旦）中央氣象署</div>
+        <div class="temp">🌧️ 陰・局部短暫雨</div>
+        <div class="desc">大陸冷氣團南下，氣溫整天持續下降，體感濕冷，濱海公路請注意側風。</div>
+      </div>
+      <div class="weather-card">
+        <div class="day">1/2（六）中央氣象署</div>
+        <div class="temp">🌥️ 15–17°C 濕涼</div>
+        <div class="desc">冷氣團持續影響，水氣略減但仍有局部短暫雨，室內觀光工廠最舒服。</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('day1', this)">Day 1 行程</button>
+      <button class="tab-btn" onclick="showTab('day2', this)">Day 2 行程</button>
+      <button class="tab-btn" onclick="showTab('check', this)">行前清單</button>
+      <button class="tab-btn" onclick="showTab('budget', this)">預算試算</button>
+    </div>
+
+    <!-- DAY 1 -->
+    <section id="day1" class="panel active">
+      <div class="timeline">
+        <div class="stop highlight">
+          <div class="time">09:00</div>
+          <div class="stop-body">
+            <h3 class="stop-title">蘆洲出發</h3>
+            <p class="stop-note">前往新莊方向，建議先確認「高速公路 1968」與「中央氣象署」即時預報。</p>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=新北市蘆洲區">📍 開啟導航</a>
+          </div>
+        </div>
+        <div class="stop highlight">
+          <div class="time">09:30</div>
+          <div class="stop-body">
+            <h3 class="stop-title">新莊接女朋友 → 台2線濱海公路</h3>
+            <p class="stop-note">路線：台64線／台62線 → 瑞濱接「台2線北部濱海公路」，完美避開國5南向石碇／坪林封閉與雪隧尖峰。</p>
+            <span class="tag">車程約 2.5–3 小時</span>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=新北市新莊區&destination=宜蘭縣礁溪鄉&waypoints=新北市貢寮區馬崗漁港&travelmode=driving">📍 濱海路線導航</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">10:45–11:30</div>
+          <div class="stop-body">
+            <h3 class="stop-title">濱海中停站（三選一・替代三貂角燈塔）</h3>
+            <p class="stop-note">① <strong>馬崗漁港</strong>（極東漁村／馬崗街27號咖啡）<br>② <strong>卯澳漁村</strong>（熱小卷米粉）<br>③ <strong>九號咖啡外澳館</strong>（室內玻璃屋看龜山島喝熱咖啡，雨天最推薦）</p>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=馬崗街27號咖啡小館">📍 馬崗漁港</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=九號咖啡外澳館">📍 九號咖啡外澳館</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">12:15–13:20</div>
+          <div class="stop-body">
+            <h3 class="stop-title">抵達礁溪・午餐</h3>
+            <p class="stop-note">A. <strong>玉仁八寶冬粉</strong>（冷天熱湯超暖胃）<br>B. <strong>礁溪甕窯雞總店</strong>（柴燒雞＋雞油拌飯）</p>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=礁溪玉仁八寶冬粉">📍 玉仁八寶冬粉</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=礁溪甕窯雞總店">📍 甕窯雞總店</a>
+          </div>
+        </div>
+        <div class="stop highlight">
+          <div class="time">13:50–15:20</div>
+          <div class="stop-body">
+            <h3 class="stop-title">望龍埤風景區（員山枕山村）</h3>
+            <p class="stop-note">從礁溪開車約 20 分鐘。《下一站，幸福》花田村取景地，九曲橋與環湖步道；<strong>飄雨偏冷可坐進湖畔「花田村」咖啡廳喝熱飲賞湖景</strong>。</p>
+            <span class="tag">免費參觀</span><span class="tag">全天開放</span><br>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=望龍埤風景區">📍 導航至望龍埤</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">15:50–16:40</div>
+          <div class="stop-body">
+            <h3 class="stop-title">礁溪溫泉街下午茶</h3>
+            <p class="stop-note"><strong>柯氏蔥油餅</strong>、<strong>白水豆花</strong>（冷天吃熱豆花超舒服）；若時間充裕可先去礁溪溫泉公園泡足湯。</p>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=柯氏蔥油餅">📍 柯氏蔥油餅</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=礁溪白水豆花">📍 白水豆花</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">16:45</div>
+          <div class="stop-body">
+            <h3 class="stop-title">Check-in 溫泉飯店 / 民宿</h3>
+            <p class="stop-note">先泡第一輪熱呼呼的碳酸氫鈉美人湯，驅除東北角海風的濕冷！</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">18:30–20:30</div>
+          <div class="stop-body">
+            <h3 class="stop-title">晚餐 ＆ 湯圍溝溫泉公園夜遊</h3>
+            <p class="stop-note">夜間點燈浪漫散步、免費足湯／溫泉魚體驗。周邊美食：<strong>林北烤好串燒</strong>、<strong>玉里橋頭臭豆腐</strong>、<strong>吳記花生捲冰淇淋</strong>。</p>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=湯圍溝溫泉公園">📍 湯圍溝溫泉公園</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section id="day2" class="panel">
+      <div class="timeline">
+        <div class="stop">
+          <div class="time">07:30–08:45</div>
+          <div class="stop-body">
+            <h3 class="stop-title">晨間泡湯＋飯店早餐＋退房</h3>
+            <p class="stop-note">退房前記得把泳衣用輕便塑膠袋裝好，預留時間前往礁溪火車站。</p>
+          </div>
+        </div>
+        <div class="stop highlight">
+          <div class="time">09:00</div>
+          <div class="stop-body">
+            <h3 class="stop-title">礁溪火車站接 2 位朋友</h3>
+            <p class="stop-note">4 人集合出發！時間非常充裕，開啟全免費室內觀光工廠一條龍。</p>
+            <span class="tag">4 人同行</span><br>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=礁溪火車站">📍 礁溪火車站</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">09:20–10:20</div>
+          <div class="stop-body">
+            <h3 class="stop-title">① 潭酵天地觀光工廠（礁溪）</h3>
+            <p class="stop-note">08:30–17:30｜免費果醋試喝、透明釀造生產線、兩／三層樓透明迴旋溜滑梯（大型滑梯需館內發票）。</p>
+            <span class="tag">免費參觀</span><span class="tag">室內避雨</span><br>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=潭酵天地觀光工廠">📍 導航至潭酵天地</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">10:35–12:00</div>
+          <div class="stop-body">
+            <h3 class="stop-title">② 亞典菓子工場 ＆ ③ 橘之鄉（梅洲二路）</h3>
+            <p class="stop-note">兩間步行互通！亞典免費咖啡與氣泡水暢飲、試吃年輪蛋糕；橘之鄉玻璃屋拍照、免費喝熱金棗茶與蜜餞伴手禮。</p>
+            <span class="tag">皆免費參觀</span><span class="tag">室內避雨</span><br>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=亞典蛋糕密碼館">📍 亞典菓子工場</a>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=橘之鄉蜜餞形象館">📍 橘之鄉</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">12:00–13:15</div>
+          <div class="stop-body">
+            <h3 class="stop-title">午餐：窯烤山寨村</h3>
+            <p class="stop-note">就在亞典旁邊！巨大赤魁造景超好拍，吃特色餐點與現烤麵包；也可改吃陳旺記鴨片飯。</p>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=窯烤山寨村">📍 窯烤山寨村</a>
+          </div>
+        </div>
+        <div class="stop highlight">
+          <div class="time">13:35–15:15</div>
+          <div class="stop-body">
+            <h3 class="stop-title">④ 養蜂人家 蜂采館（員山）</h3>
+            <p class="stop-note">08:30–17:00（1/2 週六正常營業）｜蜜蜂生態導覽、蜂蜜試吃、蜂蜜甜點與飲品。</p>
+            <span class="tag">免費參觀</span><span class="tag">免費停車</span><span class="tag">Day 2 全免費！</span><br>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=養蜂人家蜂采館">📍 導航至蜂采館</a>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="time">15:30–17:00</div>
+          <div class="stop-body">
+            <h3 class="stop-title">國5北返</h3>
+            <p class="stop-note">營業車＋4 人皆符合高乘載規定，直接走 <strong>國5 → 國3 → 台64線 → 依序送友/女友 → 回蘆洲</strong>。</p>
+            <a class="nav-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=養蜂人家蜂采館&destination=新北市蘆洲區&travelmode=driving">📍 北返導航</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="check" class="panel">
+      <div class="card">
+        <h2>🧥 冷氣團穿著與防雨</h2>
+        <div id="list-weather"></div>
+      </div>
+      <div class="card">
+        <h2>♨ 泡湯與隨身必備</h2>
+        <div id="list-onsen"></div>
+      </div>
+      <div class="card">
+        <h2>🚗 車上與行車準備</h2>
+        <div id="list-car"></div>
+      </div>
+    </section>
+
+    <!-- BUDGET -->
+    <section id="budget" class="panel">
+      <div class="card">
+        <h2>💰 行程預算試算（可自行修改金額）</h2>
+        <div class="budget-row">
+          <span>交通（油資＋過路費＋停車）</span>
+          <input type="number" class="b-input" value="1000" step="100">
+        </div>
+        <div class="budget-row">
+          <span>溫泉住宿（1 晚，元旦房價）</span>
+          <input type="number" class="b-input" value="6500" step="500">
+        </div>
+        <div class="budget-row">
+          <span>Day 1 餐飲與咖啡廳（2 人）</span>
+          <input type="number" class="b-input" value="2200" step="100">
+        </div>
+        <div class="budget-row">
+          <span>Day 2 餐飲與試吃後加購（4 人分攤）</span>
+          <input type="number" class="b-input" value="1600" step="100">
+        </div>
+        <div class="budget-row">
+          <span>景點門票（主力景點皆免費！）</span>
+          <input type="number" class="b-input" value="0" step="50">
+        </div>
+        <div class="budget-row">
+          <span>伴手禮（亞典／橘之鄉／蜂采館）</span>
+          <input type="number" class="b-input" value="1200" step="100">
+        </div>
+        <div class="budget-total">
+          <span>預估總花費</span>
+          <span class="num" id="b-total">NT$ 12,500</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0;">* 修改上方任一數字會自動重新加總。若加點溫泉魚或咖啡廳可自行微調。</p>
+      </div>
+    </section>
+
+    <footer>
+      2027 元旦宜蘭礁溪兩天一夜旅遊手冊｜勾選狀態會自動儲存在您的瀏覽器中
+    </footer>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    const checklists = {
+      'list-weather': [
+        '發熱衣＋中層毛衣／刷毛衣（洋蔥式）',
+        '防風防水外套（東北角海風大必備）',
+        '折傘（建議 2 把備用，Day 2 可借朋友）',
+        '圍巾與防水／防滑鞋款'
+      ],
+      'list-onsen': [
+        '泳衣、泳帽（飯店大眾池必備）',
+        '保濕乳液／面膜（冷氣團＋泡湯後補水）',
+        '輕便塑膠袋（裝濕泳衣與濕雨具）',
+        '身分證、健保卡、手機行動電源'
+      ],
+      'list-car': [
+        '駕照、行照（營業車相關證明備查）',
+        '手機架、車用充電線、保溫瓶',
+        '保冷袋（放置伴手禮／蛋糕）',
+        '安裝 App：高速公路 1968、中央氣象署'
+      ]
+    };
+
+    const STORAGE_KEY = 'jiaoxi_2027_checklist';
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    Object.entries(checklists).forEach(([containerId, items]) => {
+      const container = document.getElementById(containerId);
+      items.forEach((text, idx) => {
+        const key = `${containerId}_${idx}`;
+        const label = document.createElement('label');
+        label.className = 'check-item' + (saved[key] ? ' done' : '');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!saved[key];
+        cb.onchange = () => {
+          saved[key] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          label.classList.toggle('done', cb.checked);
+        };
+        const span = document.createElement('span');
+        span.textContent = text;
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    });
+
+    function calcBudget() {
+      let sum = 0;
+      document.querySelectorAll('.b-input').forEach(inp => {
+        sum += Number(inp.value) || 0;
+      });
+      document.getElementById('b-total').textContent = 'NT$ ' + sum.toLocaleString('zh-TW');
+    }
+    document.querySelectorAll('.b-input').forEach(inp => inp.addEventListener('input', calcBudget));
+    calcBudget();
+  </script>
+</body>
+</html>
